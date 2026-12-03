@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>트리아 가입하기</title>
+<style>
+  body{margin:0;font:17px/1.6 -apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:#0b0d12;color:#eef0f3;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+  .box{max-width:360px;padding:24px 20px}
+  a.btn{display:inline-block;margin-top:18px;padding:14px 22px;border-radius:12px;background:#ffffff;color:#0b0d12;text-decoration:none;font-weight:700}
+  .sub{color:#9aa3b2;font-size:14px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="box">
+  <div>브라우저로 이동하는 중입니다</div>
+  <a class="btn" id="go" href="#">트리아 가입 페이지 열기</a>
+  <div class="sub" id="msg">자동으로 열리지 않으면 위 버튼을 눌러 주세요</div>
+</div>
+<script>
+  // 가입 링크(카탈라이즈 레퍼럴). 바꿀 때는 이 한 줄만 고친다
+  var TARGET = "https://app.tria.so/?accessCode=1JQ0QL6990";
+  var ua = navigator.userAgent || "";
+  var isKakao = /KAKAOTALK/i.test(ua);
+  var isAndroid = /Android/i.test(ua);
+  var go = document.getElementById("go");
+  var ext = "kakaotalk://web/openExternal?url=" + encodeURIComponent(TARGET);
+  if (isKakao) {
+    go.href = ext;
+    location.href = ext;
+    // 안드로이드에서 위 방식이 안 먹을 때를 대비한 크롬 인텐트
+    if (isAndroid) {
+      setTimeout(function () {
+        var u = TARGET.replace(/^https:\/\//, "");
+        location.href = "intent://" + u + "#Intent;scheme=https;package=com.android.chrome;end";
+      }, 1500);
+    }
+  } else {
+    go.href = TARGET;
+    location.replace(TARGET);
+  }
+</script>
+</body>
+</html>
