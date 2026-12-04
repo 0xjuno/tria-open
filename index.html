@@ -28,11 +28,18 @@
   if (isKakao) {
     go.href = ext;
     location.href = ext;
-    // 안드로이드에서 위 방식이 안 먹을 때를 대비한 크롬 인텐트
+    // 안드로이드에서 위 방식이 안 먹을 때만, 폰의 기본 브라우저로 여는 인텐트
+    // (이미 외부 브라우저로 넘어가 화면이 가려졌으면 다시 열지 않는다)
     if (isAndroid) {
+      var left = false;
+      function markLeft() { left = true; }
+      document.addEventListener("visibilitychange", function () { if (document.hidden) markLeft(); });
+      window.addEventListener("pagehide", markLeft);
+      window.addEventListener("blur", markLeft);
       setTimeout(function () {
+        if (left || document.hidden) return;
         var u = TARGET.replace(/^https:\/\//, "");
-        location.href = "intent://" + u + "#Intent;scheme=https;package=com.android.chrome;end";
+        location.href = "intent://" + u + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end";
       }, 1500);
     }
   } else {
